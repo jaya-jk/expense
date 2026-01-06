@@ -1,0 +1,150 @@
+<!DOCTYPE html >
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</head>
+
+<body>
+    <div class="container main">
+        <div class="container">
+            <span>Expense Tracker</span>
+        </div>
+        <div th:if="${server != null}">
+
+            <div th:if="${server.status == 'success'}" class="alert alert-success alert-dismissible fade in">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong th:text="${server.msg}"></strong>
+                <strong th:text="${server.value}"></strong>
+            </div>
+
+            <div th:if="${server.status == 'failed'}" class="alert alert-info alert-dismissible fade in">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong th:text="${server.msg}"></strong>
+                <strong th:text="${server.value}"></strong>
+            </div>
+            <div th:if="${server.status == 'error'}" class="alert alert-danger alert-dismissible fade in">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong th:text="${server.msg}"></strong>
+                <strong th:text="${server.value}"></strong>
+            </div>
+
+<!--            <div th:if="${server.status == 'failed'}" class="alert alert-danger">-->
+<!--                <span th:text="${server.msg}"></span>-->
+<!--            </div>-->
+
+<!--            <div th:if="${server.status == 'error'}" class="alert alert-warning">-->
+<!--                <span th:text="${server.msg}"></span>-->
+<!--            </div>-->
+
+        </div>
+
+        <h1 class="title">welcome <span>jk</span> !</h1>
+        <div class="container form">
+<!--            <form action="#" th:action="@{/save}" th:object="${employee}"-->
+<!--                  method="POST">-->
+<!--                <input type="text" th:field="*{name}" placeholder="Employee Name"-->
+<!--                       class="form-control mb-4 col-4"> <input type="text"-->
+<!--                                                               th:field="*{email}" placeholder="Employee Email"-->
+<!--                                                               class="form-control mb-4 col-4">-->
+
+<!--                <button type="submit" class="btn btn-info col-2">Save-->
+<!--                    Employee</button>-->
+<!--            </form>-->
+            <form action="#" th:action="@{/expenses/add}" th:object="${expenseData}" method="post">
+                <div class="form-group">
+                    <label for="product">Products</label>
+                    <input type="text"  th:field="*{products}" class="form-control" id="product">
+                </div>
+                <div class="form-group">
+                    <label for="Category">Category</label>
+                    <select class="form-control" th:field="*{category}" name="category" id="category">
+                        <option value="breakFast">Break Fast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Supper / Dinner</option>
+                        <option value="snakes">Snakes</option>
+                        <option value="travel">Travel</option>
+                        <option value="lifeStyle">Life Style</option>
+                        <option value="others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group price">
+                    <label for="price">Price</label>
+                    <input type="number"  th:field="*{price}" class="form-control" id="price">
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-success add-btn">Add</button>
+
+                </div>
+
+            </form>
+        </div>
+
+        <!-- continuous button like All, Monthly, Yearly -->
+         <div class="line"></div>
+        <div class="container btns">
+            <form action="index.html" method="post">
+                <button type="submit" class="btn btn-primary">All</button>
+                <button type="submit" class="btn btn-info">Monthly</button>
+                <button type="submit" class="btn btn-danger">Yearly</button>
+
+            </form>
+
+        </div>
+
+        <!-- Showing Data / records  Table -->
+
+        <div class="container table-div">
+            <div class="scroll-view">
+                <table class="table table-hover .table-bordered">
+                <thead>
+                    <tr>
+
+                        <th>Id</th>
+                        <th>Category</th>
+                        <th>Products</th>
+                        <th>Date</th>
+                        <th>Price</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each = "data : ${expenseList}">
+                        <td th:text="${data.id}"></td>
+                        <td th:text="${data.category}"></td>
+                        <td th:text="${data.products}"></td>
+                        <td th:text="${data.date}"></td>
+                        <td th:text="${data.price}"></td>
+                        <td> <a th:href="@{/showFormForUpdate/{id}(id=${data.id})}"
+                                class="btn btn-primary">Update</a>
+                        </td>
+                        <td>
+                            <a th:href="@{/deleteEmployee/{id}(id=${data.id})}"
+                               class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+<!--                    <tr th:each="employee:${allemplist}">-->
+<!--                        <td th:text="${employee.name}"></td>-->
+<!--                        <td th:text="${employee.email}"></td>-->
+<!--                        <td> <a th:href="@{/showFormForUpdate/{id}(id=${employee.id})}"-->
+<!--                                class="btn btn-primary">Update</a>-->
+<!--                            <a th:href="@{/deleteEmployee/{id}(id=${employee.id})}"-->
+<!--                               class="btn btn-danger">Delete</a>-->
+
+                </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
